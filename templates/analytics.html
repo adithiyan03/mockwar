@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block nav %}{% include "partials/nav.html" %}{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+    <h1 class="text-3xl font-bold mb-8">Analytics Dashboard</h1>
+    <div id="analytics-data" hx-get="/api/dashboard/{{ team_id }}" hx-trigger="load" hx-target="#analytics-data" aria-live="polite">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for label in ['Velocity', 'Blocker Frequency', 'Participation Rate', 'Avg Response Time'] %}
+            <div class="glass rounded-2xl p-6 animate-pulse">
+                <p class="text-surface-400 text-sm mb-2">{{ label }}</p>
+                <div class="h-8 bg-surface-800 rounded w-1/2"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

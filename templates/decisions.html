@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Decisions{% endblock %}
+{% block nav %}{% include "partials/nav.html" %}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-bold">Decisions Log</h1>
+        <button onclick="document.getElementById('log-decision-modal').showModal()" class="bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-semibold px-6 py-2.5 rounded-xl transition-all shadow-lg flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-yellow-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Log Decision
+        </button>
+    </div>
+    <div id="decisions-feed" hx-get="/api/decisions/{{ team_id }}" hx-trigger="load" hx-target="#decisions-feed" aria-live="polite">
+        <div class="text-center py-8 text-surface-500">Loading decisions...</div>
+    </div>
+</div>
+<dialog id="log-decision-modal" class="bg-transparent backdrop:bg-black/60 rounded-2xl max-w-lg w-full">
+    <div class="glass rounded-2xl p-8 text-white" x-data="{title:'',desc:'',context:''}">
+        <h2 class="text-xl font-bold mb-6">Log a Decision</h2>
+        <form @submit.prevent="">
+            <div class="mb-4"><label for="dec-title" class="block text-sm font-medium text-surface-300 mb-2">Decision</label><input type="text" id="dec-title" x-model="title" required class="w-full bg-surface-800/50 border border-surface-700 rounded-xl px-4 py-3 text-white placeholder-surface-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus-visible:outline-none" placeholder="What was decided?" aria-required="true"></div>
+            <div class="mb-4"><label for="dec-desc" class="block text-sm font-medium text-surface-300 mb-2">Details</label><textarea id="dec-desc" x-model="desc" rows="3" class="w-full bg-surface-800/50 border border-surface-700 rounded-xl px-4 py-3 text-white placeholder-surface-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus-visible:outline-none resize-none" placeholder="Full description"></textarea></div>
+            <div class="mb-6"><label for="dec-context" class="block text-sm font-medium text-surface-300 mb-2">Context</label><textarea id="dec-context" x-model="context" rows="2" class="w-full bg-surface-800/50 border border-surface-700 rounded-xl px-4 py-3 text-white placeholder-surface-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus-visible:outline-none resize-none" placeholder="Why was this decided?"></textarea></div>
+            <div class="flex gap-3">
+                <button type="button" onclick="document.getElementById('log-decision-modal').close()" class="flex-1 border border-surface-600 text-surface-300 py-3 rounded-xl hover:bg-surface-800 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-semibold py-3 rounded-xl">Log</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+{% endblock %}

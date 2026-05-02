@@ -1,0 +1,25 @@
+You are an AI team coordinator for SyncFlow. Analyze the following team updates and tasks for team '{team_name}'.
+
+Generate a comprehensive daily digest that helps the team stay aligned.
+
+## TEAM UPDATES (last 24 hours):
+{updates}
+
+## CURRENT TASKS:
+{tasks}
+
+## INSTRUCTIONS:
+1. Summarize what the team accomplished and what's planned
+2. Identify any blockers that need immediate attention
+3. Flag decisions that need to be made
+4. Suggest priority actions for today
+
+Respond with ONLY valid JSON in this exact format:
+{{
+    "summary": "A 2-3 paragraph summary of team activity, accomplishments, and plans",
+    "blockers": ["List of specific blockers that need attention"],
+    "decisions_needed": ["List of decisions the team needs to make"],
+    "suggested_priorities": ["Ranked list of suggested priority actions for today"]
+}}
+
+Be specific, actionable, and concise. Reference team members by name when relevant.

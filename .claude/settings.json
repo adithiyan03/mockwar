@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(where gcloud *)",
+      "Bash(gcloud --version)",
+      "Bash(curl -s -o /tmp/prod-health.txt -w \"HTTP %{http_code}\\\\n\" https://syncflow-12916815201.us-central1.run.app/health)",
+      "Bash(curl -s -o /tmp/prod-root.txt -w \"HTTP %{http_code}\\\\n\" https://syncflow-12916815201.us-central1.run.app/)"
+    ]
+  }
+}

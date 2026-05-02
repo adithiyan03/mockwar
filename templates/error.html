@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error {{ error_code }}{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="text-center">
+        <h1 class="text-8xl font-extrabold gradient-text mb-4">{{ error_code }}</h1>
+        <p class="text-xl text-surface-400 mb-8">{{ error_message }}</p>
+        <a href="/" class="bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold px-8 py-3 rounded-xl transition-all hover:-translate-y-0.5">Go Home</a>
+    </div>
+</div>
+{% endblock %}

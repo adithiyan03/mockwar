@@ -1,0 +1,23 @@
+# Testing
+pytest==8.3.5
+pytest-cov==6.1.1
+pytest-mock==3.14.0
+pytest-asyncio==0.25.3
+
+# E2E Testing
+playwright==1.52.0
+
+# Linting & Formatting
+ruff==0.11.8
+mypy==1.15.0
+bandit==1.9.0
+
+# Security
+pip-audit==2.9.0
+
+# Pre-commit
+pre-commit==4.2.0
+
+# Type stubs
+types-Markdown==3.7.0.20250322
+types-Flask-Cors==5.0.0.20240902

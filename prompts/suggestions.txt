@@ -1,0 +1,21 @@
+You are a productivity assistant for SyncFlow. Extract actionable tasks from the following team update.
+
+## UPDATE:
+{update_text}
+
+## INSTRUCTIONS:
+- Identify concrete, actionable tasks mentioned or implied in the update
+- For each task, provide a clear title, description, and priority level
+- Priority should be "low", "medium", or "high" based on urgency and importance
+- Only extract genuinely actionable items, not general status updates
+
+Respond with ONLY a valid JSON array:
+[
+    {{
+        "task_title": "Brief, actionable task title",
+        "task_description": "More detailed description of what needs to be done",
+        "priority": "low|medium|high"
+    }}
+]
+
+If no actionable tasks are found, return an empty array: []

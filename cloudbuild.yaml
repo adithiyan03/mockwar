@@ -1,0 +1,55 @@
+steps:
+  # Lint
+  - name: 'python:3.11-slim'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        pip install ruff mypy bandit pip-audit
+        pip install -r requirements.txt -r requirements-dev.txt
+        ruff check .
+        ruff format --check .
+        mypy app --strict || true
+        bandit -r app -c pyproject.toml
+        pip-audit -r requirements.txt || true
+
+  # Test
+  - name: 'python:3.11-slim'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        pip install -r requirements.txt -r requirements-dev.txt
+        pytest tests/ --cov=app --cov-report=xml --cov-report=term -v
+
+  # Build
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/syncflow:$COMMIT_SHA', '.']
+
+  # Push
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/syncflow:$COMMIT_SHA']
+
+  # Deploy
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'syncflow'
+      - '--image=gcr.io/$PROJECT_ID/syncflow:$COMMIT_SHA'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--min-instances=0'
+      - '--max-instances=10'
+      - '--cpu=1'
+      - '--memory=512Mi'
+      - '--timeout=120'
+      - '--set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCP_REGION=us-central1'
+
+images:
+  - 'gcr.io/$PROJECT_ID/syncflow:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
